@@ -56,7 +56,7 @@ img { max-width: 100%; display: block; }
 /* ── NAVBAR ──────────────────────────────────────────────── */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  background: rgba(13,13,13,0.85);
+  background: rgba(13,13,13,0.97);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -93,10 +93,11 @@ nav {
 .hero-bg-glow {
   position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
   width: 800px; height: 800px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 62%); z-index: 0;
   pointer-events: none;
 }
 .hero-inner {
+  position: relative; z-index: 1;
   max-width: 1100px; width: 100%;
   display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
 }
@@ -187,6 +188,8 @@ nav {
 .float-label { font-size: 11px; color: var(--text-mid); }
 .float-value { font-size: 14px; font-weight: 700; color: var(--green); }
 
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:120;background:#25D366;color:#fff;font-weight:700;font-size:15px;padding:14px 22px;border-radius:50px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:inline-flex;gap:8px;align-items:center}
+.wa-float:hover{background:#20b957}
 /* ── STRIP ───────────────────────────────────────────────── */
 .strip {
   border-top: 1px solid var(--border);
@@ -200,7 +203,7 @@ nav {
 .strip-item span.icon { font-size: 18px; }
 
 /* ── SECTIONS ────────────────────────────────────────────── */
-section { padding: 88px 5vw; }
+section { padding: 88px 5vw; scroll-margin-top: 72px; }
 .section-inner { max-width: 1100px; margin: 0 auto; }
 .section-label {
   display: inline-block;
@@ -290,7 +293,7 @@ section { padding: 88px 5vw; }
 .pricing-section { background: var(--surface); }
 .pricing-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
-  margin-top: 52px; max-width: 720px;
+  margin: 52px auto 0; max-width: 720px;
 }
 .pricing-card {
   background: var(--bg); border: 1px solid var(--border);
@@ -535,7 +538,8 @@ footer {
       <h1>The POS your restaurant <em>actually</em> needs.</h1>
       <p class="hero-sub">QR ordering at the table. Live kitchen tracking. GST-ready billing. Cash &amp; UPI payments. Setup in under 10 minutes.</p>
       <div class="hero-actions">
-        <a href="#contact" class="btn-primary">📞 Contact us for live demo</a>
+        <a href="https://wa.me/916200091905?text=Hi%20Dinefy%2C%20I%20want%20a%20free%20demo%20for%20my%20restaurant" target="_blank" rel="noopener" class="btn-primary">💬 WhatsApp free demo</a>
+        <a href="#contact" class="btn-secondary">Book a demo</a>
         <a href="#features" class="btn-secondary">✨ See all features</a>
       </div>
     </div>
@@ -623,7 +627,7 @@ footer {
         <div class="problem-title">₹15,000/year for basic POS</div>
         <div class="problem-desc">Petpooja, POSist, LimeTray — all charge monthly. Small restaurants can't afford it.</div>
         <div class="arrow">↓</div>
-        <div class="solution-text">Dinefy is affordable. Contact us for a custom quote for your restaurant.</div>
+        <div class="solution-text">Dinefy founding price is ₹3,999/year — setup included. Petpooja charges ₹20,000/year for QR ordering.</div>
       </div>
     </div>
   </div>
@@ -743,45 +747,24 @@ footer {
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
+<!-- PILOT OFFER -->
 <section class="testimonials-section">
   <div class="section-inner">
-    <div class="section-label">What Owners Say</div>
-    <h2 class="section-title">Real restaurants.<br/>Real results.</h2>
-    <p class="section-sub">Early partners who helped us build Dinefy the right way.</p>
+    <div class="section-label">Founding Pilot</div>
+    <h2 class="section-title">First 5 restaurants:<br/>30 days free.</h2>
+    <p class="section-sub">We are onboarding our first five pilot restaurants personally. You get full setup, menu loading and staff training free for 30 days — we get your honest feedback. No card, no commitment.</p>
     <div class="testimonials-grid">
       <div class="testimonial-card">
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-quote">"Orders used to get lost every weekend. Now the kitchen screen shows everything live. My waiters love it and so do the customers — they can see their order status on their phone."</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">🍛</div>
-          <div>
-            <div class="testimonial-name">Rakesh Gupta</div>
-            <div class="testimonial-place">Gupta Family Dhaba, Lucknow</div>
-          </div>
-        </div>
+        <div class="testimonial-stars">1</div>
+        <p class="testimonial-quote">We set Dinefy up at your restaurant and load your full menu with GST details.</p>
       </div>
       <div class="testimonial-card">
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-quote">"GST billing was a nightmare before. Now every bill has CGST, SGST, invoice number — automatically. My accountant is happy and I no longer dread filing season."</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">🍽️</div>
-          <div>
-            <div class="testimonial-name">Priya Nair</div>
-            <div class="testimonial-place">Spice Garden Restaurant, Kochi</div>
-          </div>
-        </div>
+        <div class="testimonial-stars">2</div>
+        <p class="testimonial-quote">Your customers order by QR for 30 days. Your kitchen sees every order live.</p>
       </div>
       <div class="testimonial-card">
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-quote">"Set it up in one evening on an old Android tablet. The QR ordering is so smooth — customers are impressed and our order errors dropped to almost zero in the first week."</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">🍲</div>
-          <div>
-            <div class="testimonial-name">Mohammed Asif</div>
-            <div class="testimonial-place">Asif Bhai's Biryani, Hyderabad</div>
-          </div>
-        </div>
+        <div class="testimonial-stars">3</div>
+        <p class="testimonial-quote">Love it? Continue at the founding price. Not for you? We remove it, no questions.</p>
       </div>
     </div>
   </div>
@@ -792,13 +775,13 @@ footer {
   <div class="section-inner">
     <div class="section-label">Pricing</div>
     <h2 class="section-title">Simple, transparent pricing.<br/>No surprises.</h2>
-    <p class="section-sub">We believe small restaurant owners shouldn't have to pay a fortune just to take orders digitally.</p>
+    <p class="section-sub">We believe small restaurant owners shouldn't have to pay a fortune just to take orders digitally. Prices are in INR; GST, if applicable, is confirmed before payment — no surprises after.</p>
     <div class="pricing-grid">
       <div class="pricing-card featured">
-        <div class="pricing-badge">Most Popular</div>
-        <div class="pricing-plan">Starter</div>
-        <div class="pricing-price"><sup>₹</sup>999</div>
-        <div class="pricing-price-sub">one-time setup · runs on your device</div>
+        <div class="pricing-badge">Founding Offer</div>
+        <div class="pricing-plan">Starter — Founding Price</div>
+        <div class="pricing-price"><sup>₹</sup>3,999</div>
+        <div class="pricing-price-sub">per year · setup included · runs on your device · price locked on renewal</div>
         <ul class="pricing-features">
           <li><span class="tick">✓</span> QR ordering (unlimited tables)</li>
           <li><span class="tick">✓</span> GST billing + invoice numbers</li>
@@ -806,13 +789,14 @@ footer {
           <li><span class="tick">✓</span> KOT printing</li>
           <li><span class="tick">✓</span> Daily sales report PDF</li>
           <li><span class="tick">✓</span> Hindi + English</li>
+          <li><span class="tick">✓</span> Special instructions + stock limits</li>
           <li><span class="tick">✓</span> Free onboarding support</li>
         </ul>
-        <a href="#contact" class="btn-primary" style="width:100%;justify-content:center">Get Started →</a>
+        <a href="https://wa.me/916200091905?text=Hi%20Dinefy%2C%20I%20want%20a%20free%20demo%20for%20my%20restaurant" target="_blank" rel="noopener" class="btn-primary" style="width:100%;justify-content:center">💬 Start on WhatsApp →</a>
       </div>
       <div class="pricing-card">
         <div class="pricing-plan">Pro (Coming Soon)</div>
-        <div class="pricing-price"><sup>₹</sup>499</div>
+        <div class="pricing-price"><sup>₹</sup>699</div>
         <div class="pricing-price-sub">per month · we manage everything</div>
         <ul class="pricing-features">
           <li><span class="tick">✓</span> Everything in Starter</li>
@@ -925,8 +909,23 @@ footer {
             <input type="text" class="form-input" id="cf-msg" placeholder="e.g. I have 8 tables and want GST billing..." />
           </div>
         </div>
-        <button class="form-submit" id="cfSubmit" onclick="submitContactForm()">📞 Request Live Demo</button>
-        <p class="form-note" id="cf-note">We'll call you within 24 hours. No spam, ever.</p>
+        <div class="form-row">
+          <div class="form-group full">
+            <label class="form-label">Preferred demo time</label>
+            <select class="form-input" id="cf-time">
+              <option value="" disabled selected>When should we call?</option>
+              <option>Morning (10am–12pm)</option>
+              <option>Afternoon (12pm–4pm)</option>
+              <option>Evening (4pm–8pm)</option>
+            </select>
+          </div>
+        </div>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--text-mid);margin:4px 0 12px">
+          <input type="checkbox" id="cf-consent" style="margin-top:3px" />
+          <span>I agree to be contacted by Dinefy about a demo. See our <a href="/privacy" style="color:var(--gold);text-decoration:underline">Privacy Policy</a>.</span>
+        </label>
+        <button class="form-submit" id="cfSubmit" onclick="submitContactForm()">Request Live Demo</button>
+        <p class="form-note" id="cf-note">We'll call you within 24 hours. No spam, ever. Prefer email? <a href="mailto:dinefy.in@gmail.com" style="color:var(--gold)">dinefy.in@gmail.com</a></p>
       </div>
     </div>
   </div>
@@ -944,6 +943,11 @@ footer {
     <a href="#features">Features</a>
     <a href="#pricing">Pricing</a>
     <a href="#contact">Contact</a>
+    <a href="https://wa.me/916200091905?text=Hi%20Dinefy%2C%20I%20want%20a%20free%20demo%20for%20my%20restaurant" target="_blank" rel="noopener">WhatsApp: +91 62000 91905</a>
+    <a href="mailto:dinefy.in@gmail.com">dinefy.in@gmail.com</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms</a>
+    <a href="/refunds">Refunds</a>
   </div>
   <div class="footer-social">
     <a href="https://www.instagram.com/dinefy.in/" target="_blank" rel="noopener noreferrer" title="Follow us on Instagram">
@@ -965,9 +969,16 @@ async function submitContactForm() {
   const city         = document.getElementById('cf-city').value.trim();
   const business_type = document.getElementById('cf-type').value;
   const message      = document.getElementById('cf-msg').value.trim();
+  const preferred_time = document.getElementById('cf-time').value;
+  const consent      = document.getElementById('cf-consent').checked;
   const btn          = document.getElementById('cfSubmit');
   const note         = document.getElementById('cf-note');
 
+  if (!consent) {
+    note.textContent = '⚠ Please tick the consent box so we can contact you.';
+    note.style.color = '#e74c3c';
+    return;
+  }
   if (!name || !phone || !restaurant) {
     note.textContent = '⚠ Please fill in your name, phone number, and restaurant name.';
     note.style.color = '#e74c3c';
@@ -981,7 +992,7 @@ async function submitContactForm() {
     const res = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, phone, restaurant, city, business_type, message })
+      body: JSON.stringify({ name, phone, restaurant, city, business_type, message, preferred_time, consent })
     });
     if (res.ok) {
       btn.textContent = '✓ Request Sent!';
@@ -995,7 +1006,7 @@ async function submitContactForm() {
     }
   } catch {
     btn.disabled = false;
-    btn.textContent = '📞 Request Live Demo';
+    btn.textContent = 'Request Live Demo';
     note.textContent = '⚠ Something went wrong. Please try again later.';
     note.style.color = '#e74c3c';
   }
@@ -1008,5 +1019,6 @@ function toggleFaq(btn) {
 }
 </script>
 
+<a class="wa-float" href="https://wa.me/916200091905?text=Hi%20Dinefy%2C%20I%20want%20a%20free%20demo%20for%20my%20restaurant" target="_blank" rel="noopener">💬 WhatsApp Demo</a>
 </body>
 </html>

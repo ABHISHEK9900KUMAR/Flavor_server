@@ -1428,8 +1428,11 @@ app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'public/admin/
 app.get('/admin/', (req, res) => res.sendFile(path.join(__dirname, 'public/admin/index.html')));
 app.get('/waiter', (req, res) => res.sendFile(path.join(__dirname, 'public/waiter/index.html')));
 app.get('/waiter/', (req, res) => res.sendFile(path.join(__dirname, 'public/waiter/index.html')));
-app.get('/website_landing_page', (req, res) => res.sendFile(path.join(__dirname, 'public/website_landing_page.html')));
-app.get('/', (req, res) => res.redirect('/website_landing_page'));
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public/website_landing_page.html')));
+app.get('/website_landing_page', (req, res) => res.redirect(301, '/'));
+app.get('/privacy', (req, res) => res.sendFile(path.join(__dirname, 'public/privacy.html')));
+app.get('/terms', (req, res) => res.sendFile(path.join(__dirname, 'public/terms.html')));
+app.get('/refunds', (req, res) => res.sendFile(path.join(__dirname, 'public/refunds.html')));
 
 app.get('/api/tables', (req, res) => {
   res.json({ success: true, data: getTablesStatus() });
